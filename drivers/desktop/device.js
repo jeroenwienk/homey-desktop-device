@@ -33,7 +33,9 @@ class DesktopDevice extends Homey.Device {
       this.socket.sendBuffer = [];
       this.log('connect:', this.socket.id);
 
-      this.driver.sendTriggerCommanderEventArgumentValues(this);
+      this.driver
+        .sendTriggerCommanderEventArgumentValues(this)
+        .catch(this.error);
     });
 
     this.socket.on('disconnect', (reason) => {
@@ -72,8 +74,8 @@ class DesktopDevice extends Homey.Device {
       this.log('reconnect_failed:');
     });
 
-    this.socket.on(IO_ON.BUTTONS_SYNC, (data, callback) => {
-      this.handleButtonsSync(data, callback);
+    this.socket.on(IO_ON.BUTTONS_SYNC, (data) => {
+      this.handleButtonsSync(data).catch(this.error);
     });
 
     this.socket.on(IO_ON.BUTTON_RUN, (data, callback) => {
@@ -81,19 +83,19 @@ class DesktopDevice extends Homey.Device {
     });
 
     this.socket.on(IO_ON.ACCELERATORS_SYNC, (data) => {
-      this.handleAcceleratorsSync(data);
+      this.handleAcceleratorsSync(data).catch(this.error);
     });
 
     this.socket.on(IO_ON.ACCELERATOR_RUN, (data, callback) => {
       this.handleAcceleratorRun(data, callback);
     });
 
-    this.socket.on(IO_ON.DISPLAYS_SYNC, (data, callback) => {
-      this.handleDisplaysSync(data, callback);
+    this.socket.on(IO_ON.DISPLAYS_SYNC, (data) => {
+      this.handleDisplaysSync(data).catch(this.error);
     });
 
-    this.socket.on(IO_ON.INPUTS_SYNC, (data, callback) => {
-      this.handleInputsSync(data, callback);
+    this.socket.on(IO_ON.INPUTS_SYNC, (data) => {
+      this.handleInputsSync(data).catch(this.error);
     });
 
     this.socket.on(IO_ON.INPUT_RUN, (data, callback) => {
@@ -171,7 +173,31 @@ class DesktopDevice extends Homey.Device {
     });
   }
 
-  async send({ event, args, callback }) {
+  onDeleted() {
+    this.#disconnectSocket();
+  }
+
+  async onUninit() {
+    this.#disconnectSocket();
+  }
+
+  #disconnectSocket() {
+    if (!this.socket) {
+      return;
+    }
+
+    // Stop automatic reconnection even if the desktop is currently offline.
+    this.socket.removeAllListeners();
+    this.socket.disconnect();
+    this.socket = null;
+  }
+
+  send({ event, args, callback }) {
+    // A Flow lookup can finish after the device has been removed.
+    if (!this.socket) {
+      return;
+    }
+
     // Volatile events are events that will not be sent if the underlying connection is not ready (a bit like UDP, in terms of reliability).
     // https://socket.io/docs/v3/emitting-events/#volatile-events
     this.socket.volatile.emit(event, args, callback);

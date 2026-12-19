@@ -3,7 +3,8 @@
   "version": "1.0.4",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon --watch . --exec \"homey app run\""
+    "start": "nodemon --watch . --exec \"homey app run\"",
+    "test": "node --test"
   },
   "nodemonConfig": {
     "ignore": [
