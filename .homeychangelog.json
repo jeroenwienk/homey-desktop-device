@@ -19,5 +19,8 @@
   },
   "1.0.8": {
     "en": "Added searchable commands window"
+  },
+  "1.0.9": {
+    "en": "Fixed a crash that could occur when a desktop reconnected after you removed it from Homey."
   }
 }

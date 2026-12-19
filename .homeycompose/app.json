@@ -1,6 +1,6 @@
 {
   "id": "nl.jwienk.desktop-device",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "brandColor": "#4CAF50",
