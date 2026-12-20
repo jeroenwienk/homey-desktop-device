@@ -1,0 +1,19 @@
+{
+  "name": "desktop-device-development",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "setup": "npm ci && npm --prefix apps/homey ci && npm --prefix apps/desktop ci",
+    "test": "npm --prefix apps/homey test",
+    "check": "npm run check:homey && npm run package:desktop",
+    "check:homey": "npm test && npm run build:homey && node --test test/homey-build.test.js",
+    "build:homey": "cd apps/homey && homey app validate --level publish && homey app build",
+    "package:desktop": "npm --prefix apps/desktop run package",
+    "make:desktop": "npm --prefix apps/desktop run make --"
+  },
+  "devDependencies": {
+    "homey-cli": "npm:homey@4.6.5"
+  }
+}
