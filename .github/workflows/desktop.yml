@@ -41,6 +41,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fakeroot rpm
       - run: npm --prefix apps/desktop ci
+        env:
+          # npm can silently drop the optional native tools required to build a DMG.
+          npm_config_foreground_scripts: ${{ runner.os == 'macOS' }}
+      - name: Check the Mac disk image builder before packaging
+        if: runner.os == 'macOS'
+        run: npm --prefix apps/desktop ls appdmg macos-alias fs-xattr
       - run: npm run make:desktop
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
