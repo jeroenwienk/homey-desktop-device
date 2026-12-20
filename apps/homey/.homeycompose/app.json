@@ -1,0 +1,55 @@
+{
+  "id": "nl.jwienk.desktop-device",
+  "version": "1.0.9",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "brandColor": "#4CAF50",
+  "name": {
+    "en": "Desktop Device"
+  },
+  "description": {
+    "en": "Create a connection between your desktop and Homey."
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "desktop"
+    ],
+    "nl": [
+      "desktop"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "images": {
+    "large": "/assets/images/large.png",
+    "small": "/assets/images/small.png"
+  },
+  "author": {
+    "name": "Jeroen Wienk",
+    "email": "jeroenwienk@gmail.com"
+  },
+  "bugs": {
+    "url": "https://github.com/jeroenwienk/nl.jwienk.desktop-device/issues"
+  },
+  "source": "https://github.com/jeroenwienk/nl.jwienk.desktop-device",
+  "homepage": "https://github.com/jeroenwienk/homey-desktop-device/releases/latest",
+  "support": "mailto:jeroenwienk@gmail.com",
+  "homeyCommunityTopicId": 43553,
+  "api": {
+    "addSomething": {
+      "method": "post",
+      "path": "/"
+    },
+    "getSomething": {
+      "method": "get",
+      "path": "/"
+    }
+  }
+}

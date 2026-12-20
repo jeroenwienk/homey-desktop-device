@@ -1,0 +1,395 @@
+{
+  "triggers": [
+    {
+      "id": "trigger_button",
+      "title": {
+        "en": "A button is pressed..."
+      },
+      "titleFormatted": {
+        "en": "Button [[button]] is pressed"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "button",
+          "title": {
+            "en": "Button"
+          },
+          "placeholder": {
+            "en": "Search for a button..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger_accelerator",
+      "title": {
+        "en": "A shorcut is pressed..."
+      },
+      "titleFormatted": {
+        "en": "Shortcut [[accelerator]] is pressed"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "accelerator",
+          "title": {
+            "en": "Shortcut"
+          },
+          "placeholder": {
+            "en": "Search for a shortcut..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger_input_text",
+      "title": {
+        "en": "A text input was send..."
+      },
+      "titleFormatted": {
+        "en": "Text input [[input]] was send"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "input",
+          "title": {
+            "en": "Input"
+          },
+          "placeholder": {
+            "en": "Search for an input..."
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "content",
+          "type": "string",
+          "title": {
+            "en": "Content"
+          },
+          "example": {
+            "en": "Content"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger_input_number",
+      "title": {
+        "en": "A number input was send..."
+      },
+      "titleFormatted": {
+        "en": "Number input [[input]] was send"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "input",
+          "title": {
+            "en": "Input"
+          },
+          "placeholder": {
+            "en": "Search for an input..."
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "content",
+          "type": "number",
+          "title": {
+            "en": "Content"
+          },
+          "example": 1
+        }
+      ]
+    },
+    {
+      "id": "trigger_command",
+      "title": {
+        "en": "A command is executed..."
+      },
+      "titleFormatted": {
+        "en": "A command with output id [[outputId]] is executed"
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "outputId",
+          "title": {
+            "en": "OutputID"
+          },
+          "placeholder": {
+            "en": "10"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "output",
+          "type": "string",
+          "title": {
+            "en": "Output"
+          },
+          "example": "Command output"
+        }
+      ]
+    },
+    {
+      "id": "trigger_commander_event",
+      "title": {
+        "en": "Command was send..."
+      },
+      "titleFormatted": {
+        "en": "Command [[command]] was send with hint [[hint]] and description [[description]]"
+      },
+      "hint": {
+        "en": "The filled in command name will become an option in the command palette."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "command",
+          "title": {
+            "en": "Command"
+          },
+          "placeholder": {
+            "en": "Set Dim"
+          }
+        },
+        {
+          "type": "text",
+          "name": "hint",
+          "required": false,
+          "title": {
+            "en": "Hint (optional)"
+          },
+          "placeholder": {
+            "en": "expects number 0-1"
+          }
+        },
+        {
+          "type": "text",
+          "name": "description",
+          "required": false,
+          "title": {
+            "en": "Description (optional)"
+          },
+          "placeholder": {
+            "en": "Set the dim of my device"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "inputAsString",
+          "type": "string",
+          "title": {
+            "en": "Arguments"
+          },
+          "example": "-v"
+        },
+        {
+          "name": "inputAsNumber",
+          "type": "number",
+          "title": {
+            "en": "Arguments"
+          },
+          "example": "0.5"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "action_browser_open",
+      "title": {
+        "en": "Open url"
+      },
+      "titleFormatted": {
+        "en": "Open url [[url]]"
+      },
+      "hint": {
+        "en": "Open an url in the default desktop's manner."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "url",
+          "title": {
+            "en": "URL"
+          },
+          "placeholder": {
+            "en": "https://www.google.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "action_path_open",
+      "title": {
+        "en": "Open path"
+      },
+      "titleFormatted": {
+        "en": "Open path [[path]]"
+      },
+      "hint": {
+        "en": "Open a path in the default desktop's manner."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "path",
+          "title": {
+            "en": "Path"
+          },
+          "placeholder": {
+            "en": "/some/path/file.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "action_display_set",
+      "title": {
+        "en": "Set a display value..."
+      },
+      "titleFormatted": {
+        "en": "Set [[display]] to [[text]]"
+      },
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "display",
+          "title": {
+            "en": "Display"
+          },
+          "placeholder": {
+            "en": "Search for a display..."
+          }
+        },
+        {
+          "type": "text",
+          "name": "text",
+          "title": {
+            "en": "Text"
+          },
+          "placeholder": {
+            "en": "Display value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "action_notification_show",
+      "title": {
+        "en": "Create a desktop notification with..."
+      },
+      "titleFormatted": {
+        "en": "Create a desktop notification with title [[title]], message [[body]] and [[silent]]"
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "title",
+          "title": {
+            "en": "Title"
+          },
+          "placeholder": {
+            "en": "My Flow"
+          }
+        },
+        {
+          "type": "text",
+          "name": "body",
+          "title": {
+            "en": "Message"
+          },
+          "placeholder": {
+            "en": "Hello there."
+          }
+        },
+        {
+          "type": "dropdown",
+          "name": "silent",
+          "title": {
+            "en": "Sound"
+          },
+          "values": [
+            {
+              "id": "false",
+              "label": {
+                "en": "Enabled"
+              }
+            },
+            {
+              "id": "true",
+              "label": {
+                "en": "Disabled"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action_command",
+      "title": {
+        "en": "Run a command..."
+      },
+      "titleFormatted": {
+        "en": "Run command [[command]] with timeout [[timeout]], working directory [[cwd]] and output ID [[outputId]]"
+      },
+      "hint": {
+        "en": "To do something with the output you can specify an OutputID. Then use a when card in a different Flow that responds to your specified OutputID."
+      },
+      "args": [
+        {
+          "type": "text",
+          "name": "command",
+          "title": {
+            "en": "Command"
+          },
+          "placeholder": {
+            "en": "cd /somefolder && git status"
+          }
+        },
+        {
+          "type": "text",
+          "name": "cwd",
+          "title": {
+            "en": "Working Directory"
+          },
+          "placeholder": {
+            "en": "/"
+          }
+        },
+        {
+          "type": "number",
+          "name": "timeout",
+          "title": {
+            "en": "Timeout"
+          },
+          "placeholder": {
+            "en": "0"
+          },
+          "min": 0,
+          "max": 100000,
+          "step": 1
+        },
+        {
+          "type": "text",
+          "name": "outputId",
+          "title": {
+            "en": "OutputID"
+          },
+          "placeholder": {
+            "en": "10"
+          }
+        }
+      ]
+    }
+  ]
+}
