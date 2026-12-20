@@ -1,0 +1,23 @@
+{
+  "name": "nl.jwienk.desktop-device",
+  "version": "1.0.4",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon --watch . --exec \"homey app run\"",
+    "test": "node --test"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "app.json"
+    ]
+  },
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.3",
+    "nodemon": "^2.0.20",
+    "prettier": "^2.8.3"
+  },
+  "dependencies": {
+    "homey-api": "^1.10.12",
+    "socket.io-client": "^4.5.4"
+  }
+}

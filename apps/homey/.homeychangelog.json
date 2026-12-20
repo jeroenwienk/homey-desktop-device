@@ -1,0 +1,26 @@
+{
+  "1.0.0": {
+    "en": "Initial release"
+  },
+  "1.0.3": {
+    "en": "added desktop inputs"
+  },
+  "1.0.4": {
+    "en": "remove link from readme"
+  },
+  "1.0.5": {
+    "en": "update readme, add community topic id"
+  },
+  "1.0.6": {
+    "en": "added option to add buttons to tray menu"
+  },
+  "1.0.7": {
+    "en": "dont buffer flow actions on not connected"
+  },
+  "1.0.8": {
+    "en": "Added searchable commands window"
+  },
+  "1.0.9": {
+    "en": "Fixed a crash that could occur when a desktop reconnected after you removed it from Homey."
+  }
+}
