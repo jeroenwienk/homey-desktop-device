@@ -22,6 +22,8 @@ Setup installs the pinned Homey CLI at the root and runs a clean install in each
 
 On Ubuntu, the DEB and RPM makers need `fakeroot` and `rpm`. For a DEB alone, use `npm run make:desktop -- --targets=@electron-forge/maker-deb` with `fakeroot` and `dpkg`.
 
+On macOS, install the Xcode command line tools and Python 3 before setup. The desktop pins a modern `node-gyp` for the DMG maker’s native dependencies. The older copy bundled through Electron Forge needs Python’s removed `distutils` module. If npm silently skips the DMG maker, rerun `npm --prefix apps/desktop ci --foreground-scripts` to see the compiler output.
+
 The [Homey workflow](.github/workflows/homey.yml) and [desktop workflow](.github/workflows/desktop.yml) run on relevant pull requests, pushes to master and manual dispatch. Desktop jobs build independently on Windows, Linux and both Mac architectures. Preview artifacts expire after seven days. A green build establishes packaging only. Paired devices, saved Flows, OS integration and upgrades still need runtime checks.
 
 ## Why separate installs?
